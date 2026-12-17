@@ -101,3 +101,66 @@ figcaption { font-size: .75rem; color: var(--muted); }
   .layout { grid-template-columns: minmax(0, 1fr) minmax(270px, 305px); gap: 24px; padding-top: 32px; }
   .card { padding: 20px; }
 }
+/* Photo banner and itinerary */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #102b46; }
+.hero-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, #071e37ef, #102b4699 65%, #102b4655), linear-gradient(0deg, #0b223974, transparent); }
+.hero-inner { padding-block: 16px 36px; }
+.hero h1 { margin-top: 42px; }
+.hero p { margin-top: 12px; }
+#share { background: #102b46bd; }
+.layout { gap: 24px; }
+#tabs { margin: 14px 0 18px; }
+.tab[aria-selected=true] { box-shadow: 0 2px 6px #102b4630; }
+.stops { position: relative; padding-left: 18px; background: transparent; border: 0; border-radius: 0; }
+.stops::before { content: ""; position: absolute; top: 27px; bottom: 36px; left: 4px; width: 2px; background: #cbdfec; }
+.stop { position: relative; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 13px; background: white; box-shadow: 0 3px 12px #163d5b09; }
+.stop + .stop { border-top: 1px solid var(--line); }
+.stop::before { content: ""; position: absolute; left: -19px; top: 24px; width: 9px; height: 9px; border: 2px solid #f1f6fa; border-radius: 50%; background: #327ba8; }
+.stop .row { grid-template-columns: minmax(0, 1fr) 12px; gap: 5px 7px; border-radius: 12px; padding: 11px 10px 5px; }
+.stop .row.has-photo { grid-template-columns: 68px minmax(0, 1fr) 10px; column-gap: 9px; }
+.row .tag { grid-area: 1 / 1; }
+.row .row-body { grid-area: 2 / 1; }
+.row .details { grid-area: 3 / 1; }
+.row .arrow { grid-area: 1 / 2 / 4; }
+.row.has-photo .tag { grid-column: 2; }
+.row.has-photo .row-body, .row.has-photo .details { grid-column: 2; }
+.row.has-photo .arrow { grid-column: 3; }
+.thumb { grid-area: 1 / 1 / 4; width: 100%; height: 62px; display: block; object-fit: cover; border-radius: 7px; background: #e8f1f7; }
+.name { overflow-wrap: anywhere; font-size: .96rem; }
+.transfer { border-radius: 12px 12px 0 0; padding: 5px 11px; }
+.quick-maps { display: flex; flex-wrap: wrap; padding-inline: 10px; column-gap: 14px; }
+.quick-maps a { min-height: 44px; display: inline-flex; align-items: center; font-size: .75rem; overflow-wrap: anywhere; }
+.card { box-shadow: 0 4px 14px #163d5b0b; }
+#place { max-width: 680px; width: calc(100% - 22px); }
+#gallery { margin: 12px 0; }
+#frame { background: #eaf3f9; border-radius: 8px; overflow: hidden; touch-action: pan-y; }
+#gallery-image { width: 100%; height: min(47dvh, 420px); object-fit: contain; display: block; cursor: zoom-in; }
+#frame.zoomed { overflow: auto; touch-action: auto; max-height: min(56dvh, 490px); }
+#frame.zoomed img { width: 185%; max-width: none; height: auto; max-height: none; object-fit: initial; cursor: zoom-out; }
+.gallery-controls { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+#photo-caption { flex: 1; font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+#zoom { font-size: .75rem; padding: 0 8px; flex: none; }
+#photo-error { font-size: .83rem; color: var(--muted); }
+@media (min-width: 600px) {
+  .hero-inner { padding-block: 24px 69px; }
+  .hero h1 { margin-top: 50px; }
+  .stops { padding-left: 24px; }
+  .stops::before { left: 7px; }
+  .stop::before { left: -22px; }
+  .stop .row { grid-template-columns: minmax(0, 1fr) 116px 13px; padding: 12px 15px 5px; }
+  .stop .row.has-photo { grid-template-columns: 94px minmax(0, 1fr) 116px 13px; column-gap: 13px; }
+  .thumb { height: 66px; }
+  .row .details { grid-area: 1 / 2 / 4; }
+  .row.has-photo .details { grid-column: 3; }
+  .row .arrow { grid-column: 3; }
+  .row.has-photo .arrow { grid-column: 4; }
+  .quick-maps { padding-inline: 15px; }
+  .stop:has(.has-photo) .quick-maps { padding-left: 122px; }
+}
+@media (max-width: 375px) {
+  .wrap { width: calc(100% - 22px); }
+  .stop .row.has-photo { grid-template-columns: 51px minmax(0, 1fr) 9px; }
+  .thumb { height: 54px; }
+  .dialog-body { padding: 12px; }
+}

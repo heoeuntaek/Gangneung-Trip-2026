@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#102b46">
 <title>강릉 겨울 여행 · 3박 4일</title>
 <link rel="stylesheet" href="style.css">
+<script src="photos.js" defer></script>
 <script src="script.js" defer></script>
 </head>
 <body>
 <header class="hero">
+  <img id="hero-photo" class="hero-photo" alt="" fetchpriority="high" hidden>
   <div class="wrap hero-inner">
     <div class="top"><span>2026년 12월 23일 — 26일</span><button id="share" type="button">링크 공유 <span aria-hidden="true">↗</span></button></div>
     <h1>강릉 겨울 여행</h1><p>친구들과 떠나는 3박 4일</p>
@@ -39,7 +41,17 @@
     <div class="section-top"><h2 id="place-name"></h2><button id="close" type="button" autofocus aria-label="팝업 닫기">×</button></div>
     <p id="place-note"></p>
     <dl class="facts"><div><dt>예상 비용</dt><dd id="place-cost"></dd></div><div><dt>체류시간</dt><dd id="place-duration"></dd></div></dl>
-    <div id="place-media"></div>
+    <section id="gallery" aria-label="장소 사진" hidden>
+      <div id="frame"><img id="gallery-image" alt="" decoding="async" draggable="false"></div>
+      <p id="photo-error" hidden>사진을 불러오지 못했습니다. 아래 지도에서 사진을 볼 수 있습니다.</p>
+      <div class="gallery-controls">
+        <button id="prev-photo" type="button" aria-label="이전 사진">‹</button>
+        <p id="photo-caption" aria-live="polite"></p>
+        <button id="next-photo" type="button" aria-label="다음 사진">›</button>
+        <button id="zoom" type="button" aria-pressed="false">사진 확대</button>
+      </div>
+    </section>
+    <div id="place-maps" class="maps"></div>
   </div>
 </dialog>
 <dialog id="share-dialog" aria-labelledby="share-heading">

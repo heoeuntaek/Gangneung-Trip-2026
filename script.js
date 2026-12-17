@@ -1,16 +1,8 @@
-const photos = {
-  anmok: {
-    image: 'images/anmok.jpg',
-    source: 'https://commons.wikimedia.org/wiki/File:Anmok_Beach_20220430_001.jpg',
-    author: 'Mobius6'
-  }
-};
-
 const days = [
   { date: '12/23', weekday: '수', stops: [
     { type: '점심', name: '강릉김밥', duration: '40분', price: [5000, 10000] },
     { type: '디저트', name: '강릉길감자', duration: '20~40분', price: [3800, 4900] },
-    { type: '관광', name: '안목해변', transfer: '15분', duration: '40분', price: [0], photo: 'anmok' },
+    { type: '관광', name: '안목해변', transfer: '15분', duration: '40분', price: [0] },
     { type: '카페', name: '산토리니 커피 또는 커피씨엘', options: ['산토리니 커피', '커피씨엘'], duration: '1시간', price: [6000, 10000] },
     { type: '장보기', name: '이마트 강릉점' },
     { type: '저녁', name: '타코야', duration: '1시간', price: [10000, 20000] },
@@ -85,41 +77,102 @@ function link(label, url) {
 }
 
 const place = byId('place');
-function showPlace(stop) {
+const gallery = byId('gallery');
+const frame = byId('frame');
+const image = byId('gallery-image');
+const toggleZoom = byId('zoom');
+const catalog = typeof placePhotos === 'undefined' ? {} : placePhotos;
+const slidesFor = stop => [...new Set([stop.name, ...(stop.options ?? [])])].flatMap(name =>
+  (catalog[name] ?? []).map(photo => ({ ...photo, name }))
+);
+
+function mapLink(name, label) {
+  const query = /강릉|대관령|발왕산|용평/.test(name) ? name : '강릉 ' + name;
+  return link(label, 'https://map.naver.com/p/search/' + encodeURIComponent(query));
+}
+
+const heroPhoto = catalog['안목해변']?.[0];
+if (heroPhoto) {
+  const banner = byId('hero-photo');
+  banner.addEventListener('error', () => { banner.hidden = true; }, { once: true });
+  banner.hidden = false;
+  banner.src = heroPhoto.src;
+}
+
+let slides = [];
+let slideIndex = 0;
+let gesture;
+function setZoom(zoom) {
+  frame.classList.toggle('zoomed', zoom);
+  toggleZoom.setAttribute('aria-pressed', zoom);
+  toggleZoom.textContent = zoom ? '화면에 맞추기' : '사진 확대';
+  frame.scrollTo(0, 0);
+}
+
+function selectPhoto(index) {
+  slideIndex = (index + slides.length) % slides.length;
+  const slide = slides[slideIndex];
+  setZoom(false);
+  image.hidden = false;
+  frame.hidden = false;
+  toggleZoom.hidden = false;
+  byId('photo-error').hidden = true;
+  image.alt = slide.name + ' 사진';
+  image.src = slide.src;
+  byId('photo-caption').textContent = slide.name + ' · ' + (slideIndex + 1) + ' / ' + slides.length;
+}
+byId('prev-photo').addEventListener('click', () => selectPhoto(slideIndex - 1));
+byId('next-photo').addEventListener('click', () => selectPhoto(slideIndex + 1));
+function zoomPhoto() {
+  setZoom(!frame.classList.contains('zoomed'));
+}
+toggleZoom.addEventListener('click', zoomPhoto);
+image.addEventListener('click', () => {
+  if (!gesture?.swiped) zoomPhoto();
+});
+image.addEventListener('error', () => {
+  if (!place.open || !image.hasAttribute('src')) return;
+  image.hidden = true;
+  frame.hidden = true;
+  toggleZoom.hidden = true;
+  byId('photo-error').hidden = false;
+});
+frame.addEventListener('pointerdown', event => {
+  gesture = { x: event.clientX, y: event.clientY, swiped: false };
+});
+frame.addEventListener('pointerup', event => {
+  if (!gesture || slides.length < 2 || frame.classList.contains('zoomed')) return;
+  const distance = event.clientX - gesture.x;
+  if (Math.abs(distance) > 45 && Math.abs(distance) > Math.abs(event.clientY - gesture.y)) {
+    gesture.swiped = true;
+    selectPhoto(slideIndex + (distance < 0 ? 1 : -1));
+  }
+});
+frame.addEventListener('pointercancel', () => { gesture = undefined; });
+place.addEventListener('keydown', event => {
+  if (slides.length < 2 || frame.classList.contains('zoomed')) return;
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  selectPhoto(slideIndex + step);
+});
+
+function showPlace(stop, photos) {
   const names = stop.options ?? [stop.name];
-  const photo = photos[stop.photo];
   byId('place-name').textContent = stop.name;
   byId('place-note').textContent = stop.note ?? '';
   byId('place-cost').textContent = cost(stop.price);
   byId('place-duration').textContent = stop.duration ?? '미정';
-  const media = byId('place-media');
-  media.replaceChildren();
-  const maps = element('div', 'maps');
-  for (const name of names) {
-    const query = name.includes('강릉') || /대관령|발왕산|용평/.test(name) ? name : '강릉 ' + name;
-    maps.append(link((names.length > 1 ? name + ' · ' : '') + (photo ? '네이버 지도' : '네이버 지도에서 사진 보기') + ' ↗',
-      'https://map.naver.com/p/search/' + encodeURIComponent(query)));
-  }
-  if (photo) {
-    const figure = element('figure');
-    const image = element('img');
-    image.alt = stop.name;
-    image.width = 960;
-    image.height = 600;
-    image.decoding = 'async';
-    const caption = element('figcaption', '', '사진 ' + photo.author + ' · ');
-    caption.append(link('원본', photo.source), document.createTextNode(' · '),
-      link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'));
-    image.addEventListener('error', () => {
-      figure.remove();
-      maps.firstChild.textContent = '네이버 지도에서 사진 보기 ↗';
-    }, { once: true });
-    image.src = photo.image;
-    figure.append(image, caption);
-    media.append(figure);
-  }
-  media.append(maps);
+  byId('place-maps').replaceChildren(...names.map(name => mapLink(name,
+    name + ' · ' + (photos.length ? '네이버 지도' : '네이버 지도에서 사진 보기') + ' ↗'
+  )));
+  slides = photos;
+  gesture = undefined;
+  gallery.hidden = !slides.length;
+  byId('prev-photo').hidden = slides.length < 2;
+  byId('next-photo').hidden = slides.length < 2;
   place.showModal();
+  if (slides.length) selectPhoto(0);
 }
 
 const tabs = byId('tabs');
@@ -144,10 +197,26 @@ for (const [index, day] of days.entries()) {
     if (stop.transfer) entry.append(element('p', 'transfer', '↓ 이동 ' + stop.transfer));
 
     const isPlace = stop.options?.length !== 0;
+    const photos = slidesFor(stop);
     const row = element(isPlace ? 'button' : 'div', 'row');
+    if (photos.length) {
+      const thumb = element('img', 'thumb');
+      thumb.alt = '';
+      thumb.width = 84;
+      thumb.height = 64;
+      thumb.loading = 'lazy';
+      thumb.decoding = 'async';
+      thumb.addEventListener('error', () => {
+        thumb.remove();
+        row.classList.remove('has-photo');
+      }, { once: true });
+      thumb.src = photos[0].thumb;
+      row.append(thumb);
+      row.classList.add('has-photo');
+    }
     if (isPlace) {
       row.type = 'button';
-      row.addEventListener('click', () => showPlace(stop));
+      row.addEventListener('click', () => showPlace(stop, photos));
     }
     row.append(element('span', 'tag ' + (category[stop.type] ?? 'other'), stop.type));
     const body = element('span', 'row-body');
@@ -163,6 +232,16 @@ for (const [index, day] of days.entries()) {
       row.append(arrow);
     }
     entry.append(row);
+    if (isPlace) {
+      const names = stop.options ?? [stop.name];
+      const maps = element('div', 'quick-maps');
+      for (const name of names) {
+        const anchor = mapLink(name, (names.length > 1 ? name + ' 지도' : '네이버 지도') + ' ↗');
+        if (names.length === 1) anchor.setAttribute('aria-label', name + ' 네이버 지도 (새 탭)');
+        maps.append(anchor);
+      }
+      entry.append(maps);
+    }
     list.append(entry);
   }
   panel.append(list);
@@ -235,7 +314,10 @@ for (const [dialog, closeId] of [[place, 'close'], [shareDialog, 'share-close']]
   });
 }
 place.addEventListener('close', () => {
-  if (!place.open) byId('place-media').replaceChildren();
+  if (!place.open) {
+    slides = [];
+    image.removeAttribute('src');
+  }
 });
 
 let noticeTimer;
