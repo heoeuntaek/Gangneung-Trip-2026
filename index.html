@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>강릉 겨울 여행 · 3박 4일</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="top"><span>2026년 12월 23일 — 26일</span><button id="share" type="button">링크 공유 <span aria-hidden="true">↗</span></button></div>
+    <h1>강릉 겨울 여행</h1><p>친구들과 떠나는 3박 4일</p>
+  </div>
+</header>
+<main class="wrap layout">
+  <section aria-labelledby="schedule-heading">
+    <h2 id="schedule-heading">여행 일정</h2>
+    <div id="tabs" role="tablist" aria-label="여행 날짜"></div>
+    <div id="panels"></div>
+  </section>
+  <aside aria-label="여행 예산과 준비물">
+    <section class="card budget" aria-labelledby="budget-heading">
+      <h2 id="budget-heading">예상 여행 예산</h2>
+      <p class="amount">약 15만 원 <small>+ 주유비</small></p>
+      <p class="muted">1인당 준비 금액</p>
+      <div class="subtotal"><span>금액이 적힌 일정 합계</span><strong id="total"></strong><small>숙소·장보기 등 미기재 비용 제외 · 빨래방 요금 1회 포함</small></div>
+    </section>
+    <section class="card packing" aria-labelledby="packing-heading">
+      <div class="section-top"><h2 id="packing-heading">준비물</h2><span id="count" role="status"></span></div>
+      <ul id="checklist"></ul>
+    </section>
+  </aside>
+</main>
+<dialog id="place" aria-labelledby="place-name">
+  <div class="dialog-body">
+    <div class="section-top"><h2 id="place-name"></h2><button id="close" type="button" autofocus aria-label="팝업 닫기">×</button></div>
+    <p id="place-note"></p>
+    <dl class="facts"><div><dt>예상 비용</dt><dd id="place-cost"></dd></div><div><dt>체류시간</dt><dd id="place-duration"></dd></div></dl>
+    <div id="place-media"></div>
+  </div>
+</dialog>
+<dialog id="share-dialog" aria-labelledby="share-heading">
+  <div class="dialog-body">
+    <div class="section-top"><h2 id="share-heading">링크 공유</h2><button id="share-close" type="button" aria-label="닫기">×</button></div>
+    <label for="share-url">공유 주소</label><input id="share-url" readonly>
+  </div>
+</dialog>
+<p id="notice" role="status" hidden></p>
+</body>
+</html>
