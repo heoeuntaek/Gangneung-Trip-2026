@@ -135,14 +135,6 @@ const placePhotos = {
       "height": 335
     }
   ],
-  "이마트 강릉점": [
-    {
-      "src": "images/photo-4aaef0d2ce447e49.webp",
-      "thumb": "images/photo-4aaef0d2ce447e49-thumb.webp",
-      "width": 738,
-      "height": 330
-    }
-  ],
   "정동심곡 바다부채길": [
     {
       "src": "images/photo-97ee42960fea9a5d.webp",
@@ -207,4 +199,10 @@ const placePhotos = {
       "height": 516
     }
   ]
+};
+const castPhotos = {
+  "kwang": "images/cast-kwang-a9cdb8798ebd.webp",
+  "min": "images/cast-min-3c06378f6da8.webp",
+  "eun": "images/cast-eun-ccf9213cf9e7.webp",
+  "jin": "images/cast-jin-16444da8ba8c.webp"
 };

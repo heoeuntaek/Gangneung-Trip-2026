@@ -6,27 +6,33 @@
 <meta name="theme-color" content="#102b46">
 <title>강릉 겨울 여행 · 3박 4일</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=gallery-1">
-<script src="photos.js?v=gallery-1" defer></script>
-<script src="script.js?v=gallery-1" defer></script>
+<link rel="stylesheet" href="style.css?v=cast-1">
+<script src="photos.js?v=cast-1" defer></script>
+<script src="data/itinerary.js?v=cast-1" defer></script>
+<script src="data/packing.js?v=cast-1" defer></script>
+<script src="data/cast.js?v=cast-1" defer></script>
+<script src="data/places.js?v=cast-1" defer></script>
+<script src="script.js?v=cast-1" defer></script>
 </head>
 <body>
 <header class="hero">
   <img id="hero-photo" class="hero-photo" alt="" fetchpriority="high" hidden>
   <div class="wrap hero-inner">
     <div class="top"><span>2026년 12월 23일 — 26일</span><button id="share" type="button">링크 공유 <span aria-hidden="true">↗</span></button></div>
-    <h1>강릉 겨울 여행</h1><p>친구들과 떠나는 3박 4일</p>
+    <div class="poster-heading"><span class="show-label">4인 여행 예능</span><h1>강릉 겨울 여행</h1><p>바다 보러 갔다가 먹고 놀고, 3박 4일</p></div>
+    <div id="cast-poster" class="cast-grid" aria-label="출연진"></div>
   </div>
 </header>
 <main class="wrap layout">
   <section aria-labelledby="schedule-heading">
-    <h2 id="schedule-heading">여행 일정</h2>
+    <div class="section-top cast-section-top"><h2 id="schedule-heading">여행 일정</h2><div id="cast-schedule"></div></div>
     <div id="tabs" role="tablist" aria-label="여행 날짜"></div>
     <div id="panels"></div>
+    <div id="cast-eats"></div>
   </section>
   <aside aria-label="여행 예산과 준비물">
     <section class="card budget" aria-labelledby="budget-heading">
-      <h2 id="budget-heading">예상 여행 예산</h2>
+      <div class="section-top cast-section-top"><h2 id="budget-heading">예상 여행 예산</h2><div id="cast-budget"></div></div>
       <p class="amount">약 15만 원 <small>+ 주유비</small></p>
       <p class="muted">1인당 준비 금액</p>
       <div class="subtotal"><span>금액이 적힌 일정 합계</span><strong id="total"></strong><small>숙소·장보기 등 미기재 비용 제외 · 빨래방 요금 1회 포함</small></div>
@@ -34,9 +40,11 @@
     <section class="card packing" aria-labelledby="packing-heading">
       <div class="section-top"><h2 id="packing-heading">준비물</h2><span id="count" role="status"></span></div>
       <ul id="checklist"></ul>
+      <div id="cast-packing"></div>
     </section>
   </aside>
 </main>
+<footer class="wrap credits"><div id="cast-footer"></div><span>강릉 겨울 여행 · 2026</span></footer>
 <dialog id="place" aria-labelledby="place-name">
   <div class="dialog-body">
     <div class="section-top"><h2 id="place-name"></h2><button id="close" type="button" autofocus aria-label="팝업 닫기">×</button></div>
@@ -59,6 +67,14 @@
   <div class="dialog-body">
     <div class="section-top"><h2 id="share-heading">링크 공유</h2><button id="share-close" type="button" aria-label="닫기">×</button></div>
     <label for="share-url">공유 주소</label><input id="share-url" readonly>
+  </div>
+</dialog>
+<dialog id="cast-dialog" aria-labelledby="reaction-name">
+  <div class="dialog-body">
+    <div class="section-top"><h2 id="reaction-name"></h2><button id="cast-close" type="button" autofocus aria-label="리액션 닫기">×</button></div>
+    <img id="reaction-photo" alt="" hidden>
+    <strong id="reaction-quote"></strong><p id="reaction-line"></p>
+    <p id="secret-cut" hidden>비하인드 컷 공개! 4인 전원 리액션 수집 완료.</p>
   </div>
 </dialog>
 <p id="notice" role="status" hidden></p>

@@ -1,3 +1,4 @@
 images-source/
+_admin/
 __pycache__/
 *.tmp

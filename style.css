@@ -164,3 +164,75 @@ figcaption { font-size: .75rem; color: var(--muted); }
   .thumb { height: 54px; }
   .dialog-body { padding: 12px; }
 }
+/* Cast poster */
+.show-label { display:inline-block; padding:4px 10px; border-radius:4px; background:#d7f2ff; color:#0e3151; font-weight:800; font-size:.75rem; }
+.hero-inner { padding-block:16px 26px; }
+.poster-heading { margin-top:27px; }
+.poster-heading h1 { margin-top:10px; }
+.poster-heading p { margin-top:8px; }
+.cast-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:21px; }
+.cast-kwang { --cast-ink:#592a06; --cast-tint:#ffe1a5; }
+.cast-min { --cast-ink:#5e224c; --cast-tint:#ffd7eb; }
+.cast-eun { --cast-ink:#094765; --cast-tint:#c5eeff; }
+.cast-jin { --cast-ink:#25451a; --cast-tint:#e2f6bf; }
+.cast-card { border:0; padding:0; text-align:left; color:var(--cast-ink); min-width:0; }
+.cast-poster-card { position:relative; display:flex; flex-direction:column; justify-content:end; min-height:155px; aspect-ratio: .88; background:var(--cast-tint); isolation:isolate; overflow:hidden; border:1px solid #ffffff9e; border-radius:12px; padding:9px; box-shadow:0 8px 18px #07182945; }
+.cast-poster-card:has(img)::after { content:""; position:absolute; z-index:-1; inset:34% 0 0; background:linear-gradient(transparent,#09182eea); }
+.cast-poster-card .cast-face { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; }
+.cast-intro { width:fit-content; max-width:100%; overflow-wrap:anywhere; font-size:clamp(.73rem,2.7vw,1rem); font-weight:850; line-height:1.2; background:var(--cast-tint); color:var(--cast-ink); border-radius:6px 6px 6px 0; padding:5px 7px; margin-bottom:3px; rotate:-2deg; }
+.cast-poster-card:has(img) .cast-name, .cast-poster-card:has(img) .cast-role { color:white; }
+.cast-name { font-size:clamp(1rem,4vw,1.5rem); letter-spacing:-.045em; }
+.cast-role { font-size:.72rem; }
+.cast-mini { display:inline-flex; align-items:center; gap:7px; padding:4px 8px 4px 4px; min-height:44px; border-radius:10px; background:var(--cast-tint); font-size:.72rem; line-height:1.26; }
+.cast-mini .cast-face { height:34px; width:34px; border-radius:8px; object-fit:cover; }
+.cast-mini strong, .cast-mini span span { display:block; }
+.cast-section-top h2 { flex:1; }
+#cast-eats { margin:4px 0 0 18px; }
+#cast-packing { margin-top:12px; }
+.credits { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-block:0 22px; font-size:.76rem; color:var(--muted); }
+#cast-dialog { max-width:390px; }
+#reaction-photo { display:block; width:min(100%,270px); max-height:45dvh; object-fit:contain; border-radius:12px; margin:10px auto; }
+#reaction-quote { display:inline-block; border-radius:10px 10px 10px 2px; padding:8px 11px; background:#e0f2ff; font-weight:850; }
+#reaction-line, #secret-cut { margin-top:10px; }
+#secret-cut { color:#205e43; font-weight:800; }
+@media (prefers-reduced-motion:no-preference) {
+  .cast-card:active { transform:scale(.97); }
+  #cast-dialog[open] #reaction-quote { animation:pop-in .2s ease-out; }
+}
+@keyframes pop-in { from { transform:scale(.88); opacity:.35; } to { transform:scale(1); opacity:1; } }
+
+/* Venue and parking links */
+.stop-tools { padding:0 10px 8px; }
+.destination + .destination { margin-top:4px; }
+.destination > strong { display:block; color:#2e526b; font-size:.77rem; }
+.map-buttons { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.map-buttons a { flex:none; display:inline-flex; min-height:44px; align-items:center; padding:0 9px; border-radius:7px; background:#e9f2f9; color:#174c72; font-size:.76rem; font-weight:750; text-decoration:none; }
+.map-buttons a:first-child { background:#fff0a7; color:#423400; }
+.map-buttons a:hover { text-decoration:underline; }
+.parking { margin-top:5px; font-size:.78rem; color:#324e66; overflow-wrap:anywhere; }
+.parking summary { cursor:pointer; padding:9px 4px; min-height:39px; font-weight:750; }
+.parking-place { border-left:2px solid #cce2f1; margin:0 0 9px 4px; padding:5px 8px; }
+.parking-place h4, .parking-place p { margin:0 0 5px; }
+.parking-lot { border:1px solid var(--line); border-radius:8px; padding:8px; margin-top:7px; }
+.parking-lot .map-buttons { margin-top:5px; }
+.sources { display:flex; flex-wrap:wrap; gap:4px 9px; margin-top:5px; font-size:.72rem; }
+.sources:empty { display:none; }
+.parking .free { color:#176443; font-weight:800; }
+#place-maps { display:block; margin-top:9px; }
+#place-maps .destination { margin-top:7px; }
+#place-maps .destination p { font-size:.84rem; margin-bottom:4px; }
+#place-maps .map-buttons { margin-top:5px; }
+#place-maps .map-buttons a { border:0; padding:0 9px; }
+.stop .tag { white-space:normal; max-width:100%; }
+@media (min-width:600px) {
+  .cast-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; max-width:920px; }
+  .cast-poster-card { aspect-ratio:.98; padding:13px; }
+  .hero-inner { padding-bottom:35px; }
+  .stop-tools { padding-inline:15px; }
+  .stop:has(.has-photo) .stop-tools { padding-left:122px; }
+}
+@media (max-width:374px) {
+  .cast-grid { gap:7px; }
+  .cast-poster-card { padding:6px; }
+  .map-buttons a { padding-inline:7px; }
+}

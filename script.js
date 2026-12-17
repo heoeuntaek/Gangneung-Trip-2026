@@ -1,53 +1,3 @@
-const days = [
-  { date: '12/23', weekday: '수', stops: [
-    { type: '점심', name: '강릉김밥', duration: '40분', price: [5000, 10000] },
-    { type: '디저트', name: '강릉길감자', duration: '20~40분', price: [3800, 4900] },
-    { type: '관광', name: '안목해변', transfer: '15분', duration: '40분', price: [0] },
-    { type: '카페', name: '산토리니 커피 또는 커피씨엘', options: ['산토리니 커피', '커피씨엘'], duration: '1시간', price: [6000, 10000] },
-    { type: '장보기', name: '이마트 강릉점' },
-    { type: '저녁', name: '타코야', duration: '1시간', price: [10000, 20000] },
-    { type: '숙소', name: '강릉 더이스트 펜션' },
-    { type: '야식', name: '못잊어분식', note: '21시경 방문 · 익일 03:30까지 영업 예정 · 떡볶이, 순대, 튀김, 어묵' }
-  ] },
-  { date: '12/24', weekday: '목', stops: [
-    { type: '점심', name: '남매식당', duration: '40분', price: [8000, 9000] },
-    { type: '세탁', name: '팡팡 셀프빨래방 관동대점', transfer: '15분', duration: '1~1.5시간', price: [8000, 15000], note: '13시 방문' },
-    { type: '디저트', name: '강릉길감자', duration: '20~40분', price: [3800, 4900] },
-    { type: '관광', name: '모래시계공원', duration: '30분', price: [0] },
-    { type: '관광', name: '정동심곡 바다부채길', duration: '1.5~2시간', price: [5000] },
-    { type: '저녁', name: '강릉시장' },
-    { type: '야간 관광', name: '남항진해변·솔바람다리 또는 강문해변·솟대다리', options: ['남항진해변 솔바람다리', '강문해변 솟대다리'] },
-    { type: '야식', name: '민우 픽업 → 숙소에서 야식', note: '장 본 음식으로 야식', options: [] },
-    { type: '숙소', name: '태화펜션' }
-  ] },
-  { date: '12/25', weekday: '금', stops: [
-    { type: '점심', name: '기와옥초당순두부 강릉본점', duration: '40분', price: [12500, 13500] },
-    { type: '액티비티', name: '대관령 눈꽃마을 눈썰매장', transfer: '45~60분', duration: '2시간', price: [15000], note: '12/24 개장 예정 · 확인 필요', warning: true },
-    { type: '액티비티', name: '발왕산 케이블카', transfer: '20~25분', duration: '1.5~2시간', price: [18900, 27000] },
-    { type: '간식', name: '편의점 또는 종로김밥 모나용평점 포장', options: ['종로김밥 모나용평점'] },
-    { type: '저녁', name: '청년고기장수 강릉노암점', duration: '1.5시간', price: [20900] },
-    { type: '야간 관광', name: '강릉 크리스마스 겨울축제', note: '월화거리·월화교', options: ['강릉 월화거리', '강릉 월화교'] },
-    { type: '숙소', name: '태화펜션' }
-  ] },
-  { date: '12/26', weekday: '토', stops: [
-    { type: '숙소', name: '숙소 체크아웃', options: [] },
-    { type: '액티비티', name: '강릉일번가게임장' },
-    { type: '점심', name: '맛마루부대찌개', transfer: '30~40분', duration: '1시간', price: [12000, 13000] },
-    { type: '디저트', name: '호리가', transfer: '15~20분', duration: '20분', price: [3900, 8000] },
-    { type: '이동', name: '진우 시외버스', options: ['강릉시외버스터미널'] }
-  ] }
-];
-
-const packing = [
-  ['money', '여행 경비 · 약 15만 원 + 주유비'],
-  ['gloves', '눈썰매 장갑'],
-  ['battery', '보조배터리'],
-  ['warmers', '핫팩 (선택)'],
-  ['glasses', '선글라스'],
-  ['tripod', '삼각대'],
-  ['food', '간식, 라면, 즉석식품 등']
-];
-
 const category = {
   '점심': 'meal', '저녁': 'meal', '야식': 'meal', '디저트': 'cafe', '카페': 'cafe', '간식': 'cafe',
   '관광': 'sight', '야간 관광': 'sight', '액티비티': 'activity', '숙소': 'stay'
@@ -86,9 +36,81 @@ const slidesFor = stop => [...new Set([stop.name, ...(stop.options ?? [])])].fla
   (catalog[name] ?? []).map(photo => ({ ...photo, name }))
 );
 
-function mapLink(name, label) {
-  const query = /강릉|대관령|발왕산|용평/.test(name) ? name : '강릉 ' + name;
-  return link(label, 'https://map.naver.com/p/search/' + encodeURIComponent(query));
+function mapButtons(name, info, context) {
+  const row = element('div', 'map-buttons');
+  const address = info?.address?.split(',')[0].replace(/ (?:해인빌딩|타워콘도|강릉 일번가) .+$/, '').replace(/ 일대$/, '');
+  const kakaoQuery = encodeURIComponent(address ?? info?.query ?? '강릉 ' + name);
+  const naverQuery = encodeURIComponent(info?.query ?? [info?.title ?? name, address ?? '강릉'].join(' '));
+  for (const [label, url] of [
+    ['카카오맵', info?.kakao ?? 'https://map.kakao.com/link/search/' + kakaoQuery],
+    ['네이버 지도', info?.naver ?? 'https://map.naver.com/p/search/' + naverQuery]
+  ]) {
+    const anchor = link(label, url);
+    anchor.setAttribute('aria-label', context + ' · ' + name + ' ' + label + ' (새 탭)');
+    row.append(anchor);
+  }
+  return row;
+}
+
+const placeInfo = tripPlaces.places;
+const lotInfo = tripPlaces.lots;
+const placeNames = stop => stop.options ?? [stop.name];
+const pendingParking = '자체 주차 여부·이용 조건 확인 필요';
+function sources(urls = []) {
+  const row = element('div', 'sources');
+  if (urls.length) {
+    row.append(element('span', '', '확인 ' + tripPlaces.checked));
+    urls.forEach((url, index) => row.append(link('출처 ' + (index + 1), url)));
+  }
+  return row;
+}
+function parkingDetails(stop) {
+  const names = placeNames(stop);
+  const details = element('details', 'parking');
+  const single = names.length === 1 ? placeInfo[names[0]] : null;
+  const summary = element('summary', '', single?.summary ?? (names.length === 1 ? '주차 확인 필요' : '장소별 주차 정보'));
+  if (single?.status === 'free') summary.classList.add('free');
+  details.append(summary);
+  for (const name of names) {
+    const info = placeInfo[name];
+    const block = element('div', 'parking-place');
+    if (names.length > 1) block.append(element('h4', '', name));
+    block.append(element('p', '', info?.parking ?? pendingParking));
+    for (const [id, walk] of info?.lots ?? []) {
+      const lot = lotInfo[id];
+      const item = element('div', 'parking-lot');
+      item.append(element('strong', '', lot.name), element('p', '', lot.address),
+        element('p', lot.free ? 'free' : '', lot.fee), element('p', '', lot.hours));
+      if (walk) item.append(element('p', '', walk));
+      item.append(mapButtons(lot.name, lot, '주차장 지도'), sources(lot.sources));
+      block.append(item);
+    }
+    block.append(sources(info?.sources));
+    details.append(block);
+  }
+  return details;
+}
+
+function destinationLinks(stop, expanded = false) {
+  const names = placeNames(stop);
+  const wrap = element('div', 'destination-maps');
+  for (const name of names) {
+    const info = placeInfo[name];
+    const group = element('div', 'destination');
+    if (names.length > 1) group.append(element('strong', '', name));
+    if (expanded) {
+      group.append(element('p', 'venue-address', info?.address ?? '정확한 주소 확인 필요 · 지도에서 상호 확인'));
+      if (info?.hours) group.append(element('p', '', info.hours));
+      if (info?.phone) {
+        const phone = element('a', 'map-link', '매장에 전화 ' + info.phone);
+        phone.href = 'tel:' + info.phone.replace(/[^0-9+]/g, '');
+        group.append(phone);
+      }
+    }
+    group.append(mapButtons(name, info, '장소 지도'));
+    wrap.append(group);
+  }
+  return wrap;
 }
 
 const heroPhoto = catalog['안목해변']?.[0];
@@ -158,14 +180,13 @@ place.addEventListener('keydown', event => {
 });
 
 function showPlace(stop, photos) {
-  const names = stop.options ?? [stop.name];
   byId('place-name').textContent = stop.name;
   byId('place-note').textContent = stop.note ?? '';
   byId('place-cost').textContent = cost(stop.price);
   byId('place-duration').textContent = stop.duration ?? '미정';
-  byId('place-maps').replaceChildren(...names.map(name => mapLink(name,
-    name + ' · ' + (photos.length ? '네이버 지도' : '네이버 지도에서 사진 보기') + ' ↗'
-  )));
+  const maps = byId('place-maps');
+  maps.replaceChildren(destinationLinks(stop, true), parkingDetails(stop));
+  if (!photos.length) maps.prepend(element('p', 'muted', '현장 사진은 지도에서 확인할 수 있습니다.'));
   slides = photos;
   gesture = undefined;
   gallery.hidden = !slides.length;
@@ -218,7 +239,7 @@ for (const [index, day] of days.entries()) {
       row.type = 'button';
       row.addEventListener('click', () => showPlace(stop, photos));
     }
-    row.append(element('span', 'tag ' + (category[stop.type] ?? 'other'), stop.type));
+    row.append(element('span', 'tag ' + (category[stop.type] ?? 'other'), stop.subtype ? stop.type + ' / ' + stop.subtype : stop.type));
     const body = element('span', 'row-body');
     body.append(element('strong', 'name', stop.name));
     if (stop.note) body.append(element('span', stop.warning ? 'note warning' : 'note', stop.note));
@@ -233,14 +254,9 @@ for (const [index, day] of days.entries()) {
     }
     entry.append(row);
     if (isPlace) {
-      const names = stop.options ?? [stop.name];
-      const maps = element('div', 'quick-maps');
-      for (const name of names) {
-        const anchor = mapLink(name, (names.length > 1 ? name + ' 지도' : '네이버 지도') + ' ↗');
-        if (names.length === 1) anchor.setAttribute('aria-label', name + ' 네이버 지도 (새 탭)');
-        maps.append(anchor);
-      }
-      entry.append(maps);
+      const tools = element('div', 'stop-tools');
+      tools.append(destinationLinks(stop), parkingDetails(stop));
+      entry.append(tools);
     }
     list.append(entry);
   }
@@ -352,4 +368,61 @@ byId('share').addEventListener('click', async () => {
     input.focus();
     input.select();
   }
+});
+
+
+// Cast cards share the same locally generated crops across the poster and guide.
+const castDialog = byId('cast-dialog');
+let castReactions = new Set();
+function reaction(person) {
+  const portrait = castPhotos[person.id];
+  const frame = byId('reaction-photo');
+  if (portrait) frame.src = portrait;
+  else frame.removeAttribute('src');
+  frame.hidden = !portrait;
+  frame.alt = person.name;
+  byId('reaction-name').textContent = person.name;
+  byId('reaction-quote').textContent = '“' + person.intro + '”';
+  byId('reaction-line').textContent = person.reaction;
+  castReactions.add(person.id);
+  byId('secret-cut').hidden = castReactions.size < cast.length;
+  castDialog.showModal();
+}
+function castCard(person, poster = false) {
+  const button = element('button', 'cast-card cast-' + person.id + (poster ? ' cast-poster-card' : ' cast-mini'));
+  button.type = 'button';
+  const portrait = castPhotos[person.id];
+  if (portrait) {
+    const art = element('img', 'cast-face');
+    art.src = portrait;
+    art.alt = '';
+    art.width = 480;
+    art.height = 576;
+    art.decoding = 'async';
+    if (!poster) art.loading = 'lazy';
+    button.append(art);
+  }
+  if (poster) {
+    button.append(element('span', 'cast-intro', person.intro), element('strong', 'cast-name', person.name),
+      element('span', 'cast-role', person.role));
+  } else {
+    const caption = element('span');
+    caption.append(element('strong', '', person.name), element('span', '', person.role));
+    button.append(caption);
+  }
+  button.addEventListener('click', () => reaction(person));
+  return button;
+}
+for (const person of cast) byId('cast-poster').append(castCard(person, true));
+for (const [zone, id] of [
+  ['cast-eats', 'kwang'], ['cast-packing', 'min'], ['cast-schedule', 'eun'], ['cast-budget', 'jin'], ['cast-footer', 'eun']
+]) {
+  const person = cast.find(entry => entry.id === id);
+  if (person) byId(zone).append(castCard(person));
+}
+byId('cast-close').addEventListener('click', () => castDialog.close());
+let castOutside = false;
+castDialog.addEventListener('pointerdown', event => { castOutside = event.target === castDialog; });
+castDialog.addEventListener('click', event => {
+  if (castOutside && event.target === castDialog) castDialog.close();
 });
