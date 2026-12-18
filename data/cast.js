@@ -38,7 +38,7 @@ const cast = [
   {
     "id": "jin",
     "name": "장진우",
-    "intro": "논리왕 진우",
+    "intro": "죽기 딱 좋은 날이로군",
     "role": "예산·이동",
     "source": "진우",
     "focus": [
